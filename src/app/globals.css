@@ -144,8 +144,6 @@ body:has(.case-study) { background:radial-gradient(ellipse at var(--light-headin
   .site-nav nav a { font-size:10px; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .hero .sun-one { left:65%; top:max(90px,9%); }
-  .hero .sun-two { left:78%; top:max(82px,5%); }
   .desert-sandworm { display:block; }
   .button:hover { transform:none; }
 }
@@ -177,3 +175,76 @@ body:has(.case-study) { background:radial-gradient(ellipse at var(--light-headin
   .recognition-aside { grid-template-columns:1fr; gap:32px; }
   .recognition-aside .opensource { padding-top:24px; border-top:1px solid var(--line); }
 }
+
+/* Hold the horizon through the initial breach while the text scrolls normally. */
+.hero {
+  --landscape-height:max(720px,100svh);
+  height:calc(var(--landscape-height) + 19svh);
+  min-height:0;
+}
+.desert-art { position:sticky; inset:0 0 auto; height:var(--landscape-height); }
+.hero-copy { position:absolute; inset:0 0 auto; padding:clamp(170px,22svh,245px) 5% 0; }
+.hero h1.dune-name { max-width:min(820px,96svh); }
+.hero-bottom { top:calc(var(--landscape-height) - 67px); bottom:auto; }
+.mountains {
+  inset:35% 0 auto;
+  height:41%;
+  clip-path:none;
+  background:linear-gradient(transparent,rgb(var(--horizon-rgb) / .7) 65%),url(/images/erg.svg) center/100% 100%;
+  opacity:calc(.54 + .42 * var(--day-glow));
+}
+.dune-back { inset:66% -12% -18%; transform:rotate(-4deg); }
+.dune-front {
+  inset:87% -12% -32%;
+  transform:rotate(7deg);
+  background:linear-gradient(171deg,rgb(var(--sun-rgb) / .78),rgb(var(--horizon-rgb)) 11%,#422918 30%,#211c17 51%);
+  box-shadow:0 -1px 1px rgb(var(--sun-rgb) / .25);
+}
+.desert-sandworm { inset:46% 0 -2%; mask-image:linear-gradient(transparent,black 22%,black 85%,transparent); }
+.passage { height:clamp(215px,35svh,390px); min-height:0; margin-top:-14svh; pointer-events:none; }
+.passage-rock { opacity:.72; filter:none; clip-path:polygon(0 0,94% 0,85% 16%,71% 28%,69% 39%,73% 43%,66% 64%,53% 78%,49% 100%,0 100%); }
+.work-section { padding-top:clamp(50px,8svh,95px); }
+.site-nav.scrolled { backdrop-filter:none; background:#151510f5; }
+@media(max-width:700px) {
+  .hero-copy { padding-top:clamp(195px,26svh,270px); }
+  .mountains { inset:42% -26% auto; height:30%; }
+  .desert-sandworm { top:50%; }
+
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero { height:var(--landscape-height); }
+  .desert-art { position:relative; }
+}
+
+.hero .sun { transform:translate(-50%,-50%); }
+.hero .sun-one { width:clamp(66px,10svh,110px); height:auto; aspect-ratio:1; }
+.hero .sun-two { width:clamp(23px,3.7svh,40px); height:auto; aspect-ratio:1; }
+.hero-copy { pointer-events:none; }
+.dune-name { pointer-events:auto; }
+.hero::after { pointer-events:none; background:radial-gradient(ellipse at 50% 38%,#21160e57,transparent 54%); }
+.hero-copy:focus-within { opacity:1 !important; }
+.passage-light,.sietch-beam { clip-path:none; mask-image:radial-gradient(ellipse at 50% 32%,black 0%,transparent 66%); }
+@media(max-width:700px) {
+  .hero .sun-one { top:max(165px,var(--sun-y)); }
+  .hero .sun-two { top:max(148px,calc(var(--sun-y) - 6%)); }
+}
+.passage::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url(/images/sietch_bg.png) center 43%/cover;
+  filter:sepia(.95) saturate(1.25);
+  opacity:.58;
+  mask-image:linear-gradient(transparent,black 45%,transparent);
+}
+.passage-rock { opacity:.38; }
+
+/* Keep the type legible as the luminous discs cross behind the name. */
+.hero::after {
+  background:radial-gradient(ellipse 43% 30% at 50% 39%,#21160e73 0%,#21161040 62%,transparent);
+}
+.hero .sun-one {
+  background:linear-gradient(rgb(var(--sun-rgb)),rgb(var(--sun-rgb) / .62));
+  box-shadow:0 0 48px rgb(var(--sun-rgb) / .23),0 0 125px rgb(var(--sun-rgb) / .17);
+}
+.hero .sun-two { box-shadow:0 0 24px rgb(var(--sun-rgb) / .16); }

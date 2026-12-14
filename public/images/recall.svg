@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" fill="none" stroke="#9cded4">
+  <defs>
+    <radialGradient id="bead" cx=".36" cy=".32" r=".7"><stop stop-color="#fffce6"/><stop offset=".45" stop-color="#71aa9f"/><stop offset="1" stop-color="#0b2d32"/></radialGradient>
+    <g id="cluster">
+      <path d="M0 0 63-41 122-30 159-74 98-96 63-41 87 6 122-30 174 8 159-74M87 6 0 0 98-96" opacity=".54"/>
+      <g fill="url(#bead)"><circle cx="63" cy="-41" r="9"/><circle cx="122" cy="-30" r="5"/><circle cx="98" cy="-96" r="4"/><circle cx="159" cy="-74" r="7"/><circle cx="87" cy="6" r="5"/><circle cx="174" cy="8" r="3"/></g>
+    </g>
+  </defs>
+  <g transform="translate(300 148)">
+    <g opacity=".4"><circle r="120" stroke-dasharray="1 6"/><circle r="84"/><ellipse rx="220" ry="72" transform="rotate(-15)"/><ellipse rx="219" ry="67" transform="rotate(15)"/></g>
+    <use href="#cluster"/><use href="#cluster" transform="rotate(180)"/><use href="#cluster" transform="rotate(72) scale(.87 .96)"/><use href="#cluster" transform="rotate(252) scale(.87 .96)"/>
+    <path d="M-159 74-63 41 0 0 63-41 98-96M0 0 54 40" stroke="#ffe3a2" stroke-width="2"/>
+    <circle r="39" stroke-dasharray="2 3"/><circle r="31"/><circle r="20" fill="url(#bead)" stroke="#ffe4aa" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" fill="none" stroke="#dfd9c6">
+  <defs>
+    <linearGradient id="hull" x2="0" y2="1"><stop stop-color="#fff2cf"/><stop offset=".5" stop-color="#928e89"/><stop offset=".6" stop-color="#19232d"/><stop offset="1" stop-color="#516170"/></linearGradient>
+    <g id="wing"><path d="M65-5h141V5H65Z" fill="url(#hull)"/>
+      <path d="M103-46h88v38h-88ZM103 46h88V8h-88Z" fill="#283547"/>
+      <path d="M111-45v36m12 0v-36m12 0v36m12 0v-36m12 0v36m12 0v-36m12 0v36M111 45V9m12 0v36m12 0V9m12 0v36m12 0V9m12 0v36m12 0V9" stroke-width="6" opacity=".42"/>
+      <path d="M103-27h88M103 27h88M97-50V50M197-50V50"/>
+    </g>
+  </defs>
+  <circle cx="460" cy="80" r="39" fill="url(#hull)" opacity=".4"/>
+  <path d="M-30 254Q300 148 640 284M-30 259Q300 153 640 289" opacity=".45"/>
+  <g transform="translate(300 147) rotate(-18)">
+    <circle r="117" opacity=".6" stroke-dasharray="1 5"/>
+    <circle r="85" stroke="url(#hull)" stroke-width="13"/><circle r="75"/><circle r="85" stroke-dasharray="2 7" stroke="#0e1b23" stroke-width="6"/>
+    <path d="M0-88V88M-85 0H85M-61-61 61 61M61-61-61 61" stroke-width="6" stroke="url(#hull)"/>
+    <use href="#wing"/><use href="#wing" transform="rotate(180)"/>
+    <circle r="31" fill="url(#hull)"/><circle r="23" fill="#132331"/><circle r="13" stroke="#ffb16b" stroke-width="4"/>
+    <path d="M-89 0h44l45-45v-40" stroke="#ffa44c" stroke-width="3"/>
+    <circle cy="-85" r="5" fill="#ffe3aa"/>
+  </g>
+</svg>

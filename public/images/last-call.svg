@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" fill="none" stroke="#ffdfb4">
+  <defs>
+    <linearGradient id="rim" x2=".2" y2="1"><stop stop-color="#fff0bc"/><stop offset="1" stop-color="#c46e36"/></linearGradient>
+    <path id="rails" d="M0 108Q100 108 165 150T300 188Q372 188 435 150T600 108"/>
+  </defs>
+  <g opacity=".64"><use href="#rails"/><use href="#rails" y="8"/><use href="#rails" transform="translate(0 300) scale(1 -1)"/><use href="#rails" transform="translate(0 308) scale(1 -1)"/></g>
+  <circle cx="300" cy="144" r="122" stroke-dasharray="1 6"/>
+  <circle cx="300" cy="144" r="104" stroke="url(#rim)" stroke-width="8" fill="#391e19"/>
+  <circle cx="300" cy="144" r="90" stroke-dasharray="1.425 8" stroke-width="8"/>
+  <circle cx="300" cy="144" r="88" stroke-dasharray="3 43.08" stroke-width="14"/>
+  <path d="M300 144 252 97A67 67 0 0 1 347 97Z" fill="#f5b764" fill-opacity=".25" stroke-dasharray="3 4"/>
+  <path d="M272 72 284 73 281 61M300 144l47-47" stroke-width="2"/>
+  <path d="M264 108 300 144 300 69" stroke-width="5"/>
+  <path d="M276 183h48m-42 6h36"/>
+  <g fill="#fff2ce"><circle cx="300" cy="144" r="7"/><circle cx="165" cy="154" r="5"/><circle cx="435" cy="154" r="5"/></g>
+</svg>

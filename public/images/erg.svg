@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 400" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#291917" stop-opacity=".72"/>
+      <stop offset=".83" stop-color="#492e1d" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sand" x2=".2" y2=".85">
+      <stop stop-color="#ffda89" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#cf8340" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#shade)" opacity=".55" d="M0 65l60 27 40-8 25 14 7-2 54 35 134 29 92 31 54-6 115 32 130-11 104-28 46 7 149-32 19-18 45-8 15 1 57-27 16 2 36-8 86 15 34-27 20-1 20 14 104-35 168 54v285H0Z"/>
+  <path fill="url(#shade)" d="M0 78l86 36 18 24 42 5 55 40 158 44 270 12 198-9 246-45 144-59 48-52 32-6 17-25 62-15 21 6 24 49 10 3 15 27 25-2 30 25 99 25v239H0Z"/>
+  <path fill="url(#sand)" opacity=".57" d="M1073 185l144-59 48-52 32-6 17-25 62-15-49 25-24 56 4-24-18 21-52 33Z"/>
+  <path fill="url(#sand)" d="M0 187Q140 158 328 212T720 242Q926 213 986 220T1600 164V400H0Z"/>
+  <path fill="url(#shade)" d="M0 236Q436 274 620 239T1026 249Q758 233 524 310L0 390Z"/>
+  <path fill="url(#sand)" d="M1600 198C1350 183 1270 240 945 270S590 264 423 290Q800 326 1600 265Z"/>
+</svg>

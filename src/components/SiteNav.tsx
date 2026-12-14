@@ -11,9 +11,14 @@ export default function SiteNav() {
   const audio = useRef<AudioContext | null>(null);
   const gain = useRef<GainNode | null>(null);
   useEffect(() => {
+    let underground: boolean | undefined;
     const scroll = () => {
       setScrolled(window.scrollY > 60);
-      if (gain.current && audio.current) gain.current.gain.setTargetAtTime(window.scrollY > 700 ? .055 : .12, audio.current.currentTime, 1);
+      const below = window.scrollY > 700;
+      if (gain.current && audio.current && below !== underground) {
+        underground = below;
+        gain.current.gain.setTargetAtTime(below ? .055 : .12, audio.current.currentTime, 1);
+      }
       if (pathname === '/' && window.scrollY < 100) setActive('');
     };
     const visibility = () => { if (document.hidden) void audio.current?.suspend(); else if (on) void audio.current?.resume(); };
@@ -23,11 +28,23 @@ export default function SiteNav() {
   }, [on, pathname]);
   useEffect(() => {
     if (pathname !== '/') { setActive(pathname.startsWith('/projects/') ? 'work' : ''); return; }
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
-    }, { rootMargin: '-12% 0px -65% 0px' });
-    sections.forEach(label => { const element = document.getElementById(label.toLowerCase()); if (element) observer.observe(element); });
-    return () => observer.disconnect();
+    const targets = sections.map(label => document.getElementById(label.toLowerCase()));
+    let observer: IntersectionObserver;
+    const trackSections = () => {
+      observer?.disconnect();
+      // A narrow band at reading height avoids highlighting two sections at once.
+      const line = Math.max(140, Math.round(innerHeight * .32));
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+          else setActive(current => current === entry.target.id ? '' : current);
+        }
+      }, { rootMargin: `-${line}px 0px -${Math.max(0, innerHeight - line - 2)}px 0px` });
+      targets.forEach(element => { if (element) observer.observe(element); });
+    };
+    trackSections();
+    window.addEventListener('resize', trackSections);
+    return () => { observer.disconnect(); window.removeEventListener('resize', trackSections); };
   }, [pathname]);
   useEffect(() => () => { void audio.current?.close(); }, []);
   async function toggle() {
